@@ -1,6 +1,6 @@
 import { Transaction } from './calculations';
 
-const BASE_URL = 'http://192.168.1.6:5000/api';
+const BASE_URL = 'https://budget-tracker-backend-ye7h.onrender.com/api';
 
 export interface User {
   id: string;
