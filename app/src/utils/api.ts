@@ -8,6 +8,12 @@ export interface User {
   phoneNumber: string;
 }
 
+export interface VersionResponse {
+  version: string;
+  downloadUrl: string;
+  critical: boolean;
+}
+
 export const loginUser = async (name: string, phoneNumber: string, deviceType?: string): Promise<User> => {
   try {
     const response = await fetch(`${BASE_URL}/users`, {
@@ -57,6 +63,17 @@ export const deleteTransactionApi = async (userId: string, transactionId: string
     if (!response.ok) throw new Error('Failed to delete from backend');
   } catch (err) {
     console.error('API Error (delete):', err);
+    throw err;
+  }
+};
+
+export const checkVersion = async (): Promise<VersionResponse> => {
+  try {
+    const response = await fetch(`${BASE_URL}/version`);
+    if (!response.ok) throw new Error('Failed to fetch version');
+    return await response.json();
+  } catch (err) {
+    console.error('API Error (version):', err);
     throw err;
   }
 };

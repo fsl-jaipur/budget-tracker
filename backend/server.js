@@ -26,8 +26,8 @@ app.use('/api/transactions', transactionRoutes);
 // Version check for updates
 app.get('/api/version', (req, res) => {
   res.json({
-    version: '1.0.0',
-    downloadUrl: 'https://budget-tracker-flame-three.vercel.app', // Update this later
+    version: '1.0.1',
+    downloadUrl: 'https://budget-tracker-flame-three.vercel.app',
     critical: false
   });
 });

@@ -7,6 +7,7 @@ import {
   useColorScheme,
   Alert,
   ScrollView,
+  Linking,
 } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
@@ -19,7 +20,9 @@ import LoginScreen from './src/components/LoginScreen';
 import { ThemeMode, ThemeColors, LIGHT_THEME, DARK_THEME } from './src/constants/theme';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { TouchableOpacity as RNTouchableOpacity } from 'react-native';
-import { fetchTransactions, addTransactionApi, deleteTransactionApi, User } from './src/utils/api';
+import { fetchTransactions, addTransactionApi, deleteTransactionApi, User, checkVersion } from './src/utils/api';
+
+const APP_VERSION = '1.0.0';
 
 function App(): React.JSX.Element {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
@@ -64,6 +67,32 @@ function App(): React.JSX.Element {
     };
 
     loadAppData();
+  }, []);
+
+  // Check for updates on mount
+  useEffect(() => {
+    const checkUpdate = async () => {
+      try {
+        const remoteInfo = await checkVersion();
+        if (remoteInfo.version !== APP_VERSION) {
+          Alert.alert(
+            'Update Available',
+            `A new version (${remoteInfo.version}) of Spend Wise is available. Please update for the best experience.`,
+            [
+              { text: 'Later', style: 'cancel' },
+              { 
+                text: 'Update Now', 
+                onPress: () => Linking.openURL(remoteInfo.downloadUrl) 
+              },
+            ],
+            { cancelable: true }
+          );
+        }
+      } catch (err) {
+        console.log('Update check skipped (development or offline)');
+      }
+    };
+    checkUpdate();
   }, []);
 
   // Fetch transactions once user is available
@@ -151,7 +180,7 @@ function App(): React.JSX.Element {
         <View style={[styles.header, { backgroundColor: theme.headerBg }]}>
           <View style={styles.headerTitleRow}>
             <View>
-              <Text style={[styles.headerTitle, { color: theme.textH }]}>Budget Tracker</Text>
+              <Text style={[styles.headerTitle, { color: theme.textH }]}>Spend Wise</Text>
               <Text style={[styles.headerSubtitle, { color: theme.text }]}>Hello, {user.name} 👋</Text>
             </View>
             <View style={styles.headerActions}>

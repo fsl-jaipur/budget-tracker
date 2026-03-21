@@ -8,6 +8,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   Alert,
+  Image,
 } from 'react-native';
 import { ThemeColors } from '../constants/theme';
 import { loginUser, User } from '../utils/api';
@@ -43,10 +44,14 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess, theme }) => {
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       style={[styles.container, { backgroundColor: theme.bg }]}>
-      <View style={styles.card}>
-        <Text style={[styles.title, { color: theme.textH }]}>Welcome</Text>
+      <View style={[styles.card, { backgroundColor: theme.cardBg }]}>
+        <Image 
+          source={require('../assets/logo.png')} 
+          style={styles.logo}
+        />
+        <Text style={[styles.title, { color: theme.textH }]}>Spend Wise</Text>
         <Text style={[styles.subtitle, { color: theme.text }]}>
-          Please enter your details to start tracking
+          Smart, simple, and shared budget tracking.
         </Text>
 
         <View style={styles.inputContainer}>
@@ -109,57 +114,70 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: 20,
   },
+  logo: {
+    width: 100,
+    height: 100,
+    resizeMode: 'contain',
+    alignSelf: 'center',
+    marginBottom: 16,
+  },
   card: {
-    padding: 24,
-    borderRadius: 20,
-    elevation: 4,
+    padding: 32,
+    borderRadius: 32,
+    // Premium Shadow (iOS)
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 12 },
+    shadowOpacity: 0.12,
+    shadowRadius: 24,
+    // Premium Shadow (Android)
+    elevation: 12,
   },
   title: {
-    fontSize: 28,
-    fontWeight: '800',
-    marginBottom: 8,
+    fontSize: 32,
+    fontWeight: '900',
+    marginBottom: 4,
     textAlign: 'center',
+    letterSpacing: -0.5,
   },
   subtitle: {
-    fontSize: 14,
+    fontSize: 15,
     textAlign: 'center',
     marginBottom: 32,
-    opacity: 0.8,
+    opacity: 0.6,
+    lineHeight: 20,
   },
   inputContainer: {
     marginBottom: 20,
   },
   label: {
     fontSize: 14,
-    fontWeight: '600',
-    marginBottom: 8,
+    fontWeight: '700',
+    marginBottom: 10,
+    marginLeft: 4,
   },
   input: {
-    borderWidth: 2,
-    borderRadius: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    borderWidth: 1.5,
+    borderRadius: 16,
+    paddingHorizontal: 20,
+    paddingVertical: 14,
     fontSize: 16,
   },
   button: {
-    marginTop: 10,
-    borderRadius: 12,
-    paddingVertical: 16,
+    marginTop: 12,
+    borderRadius: 16,
+    paddingVertical: 18,
     alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 12,
-    elevation: 5,
+    shadowColor: '#6366F1',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.25,
+    shadowRadius: 16,
+    elevation: 8,
   },
   buttonText: {
     color: '#FFF',
-    fontSize: 16,
-    fontWeight: '700',
+    fontSize: 18,
+    fontWeight: '800',
+    letterSpacing: 0.5,
   },
 });
 
