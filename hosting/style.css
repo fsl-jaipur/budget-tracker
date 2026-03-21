@@ -1,0 +1,137 @@
+:root {
+    --bg: #F8FAFC;
+    --text: #1E293B;
+    --accent: #6366F1;
+    --card-bg: #FFFFFF;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    padding: 2rem 0;
+}
+
+header {
+    margin-bottom: 2.5rem;
+}
+
+header .logo {
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 0;
+    color: var(--accent);
+}
+
+header p {
+    opacity: 0.7;
+    margin-top: 0.5rem;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 3rem 2rem;
+    border-radius: 32px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+    position: relative;
+    overflow: hidden;
+}
+
+.version-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #F1F5F9;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.card h2 {
+    font-size: 1.8rem;
+    margin-top: 0;
+}
+
+.card p {
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+.action-box {
+    margin: 2.5rem 0;
+}
+
+.download-btn {
+    display: inline-flex;
+    flex-direction: column;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    padding: 1.2rem 3rem;
+    border-radius: 16px;
+    font-weight: 700;
+    transition: transform 0.2s, background 0.2s;
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
+}
+
+.download-btn span {
+    font-size: 1.2rem;
+}
+
+.download-btn small {
+    font-size: 0.7rem;
+    opacity: 0.8;
+}
+
+.download-btn:hover {
+    transform: translateY(-4px);
+    background: #4F46E5;
+}
+
+.instructions {
+    text-align: left;
+    background: #F8FAFC;
+    padding: 1.5rem;
+    border-radius: 16px;
+    margin-top: 2rem;
+}
+
+.instructions h3 {
+    font-size: 1rem;
+    margin-top: 0;
+}
+
+.instructions ol {
+    margin: 0;
+    padding-left: 1.2rem;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.instructions li {
+    margin-bottom: 0.5rem;
+}
+
+footer {
+    margin-top: 3rem;
+    font-size: 0.85rem;
+    opacity: 0.5;
+}
