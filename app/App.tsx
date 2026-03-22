@@ -95,14 +95,17 @@ function App(): React.JSX.Element {
     checkUpdate();
   }, []);
 
-  // Fetch transactions once user is available
+  // Fetch transactions once user or month/year changes
   useEffect(() => {
     if (user) {
-      fetchTransactions(user.id)
-        .then(setTransactions)
+      const startDate = new Date(selectedYear, selectedMonth, 1).toISOString();
+      const endDate = new Date(selectedYear, selectedMonth + 1, 0, 23, 59, 59, 999).toISOString();
+      
+      fetchTransactions(user.id, startDate, endDate)
+        .then(res => setTransactions(res.transactions))
         .catch(err => console.error('Failed to load transactions:', err));
     }
-  }, [user]);
+  }, [user, selectedMonth, selectedYear]);
 
   // Persist theme choice
   useEffect(() => {
@@ -129,14 +132,18 @@ function App(): React.JSX.Element {
       currency: 'USD' | 'INR',
     ) => {
       if (!user) return;
-      const data = { type, amount, description, category, currency };
+      const data = { type, amount, description, category, currency, date: new Date().toISOString() };
       addTransactionApi(user.id, data)
         .then(newTransaction => {
-          setTransactions(prev => [...prev, newTransaction]);
+          // Only add to state if it belongs to the currently viewed month/year
+          const txDate = new Date(newTransaction.date);
+          if (txDate.getMonth() === selectedMonth && txDate.getFullYear() === selectedYear) {
+            setTransactions(prev => [newTransaction, ...prev]);
+          }
         })
         .catch(err => Alert.alert('Error', 'Failed to add transaction. Is the server running?'));
     },
-    [user],
+    [user, selectedMonth, selectedYear],
   );
 
   const deleteTransaction = useCallback((id: string) => {
@@ -147,11 +154,6 @@ function App(): React.JSX.Element {
       })
       .catch(err => Alert.alert('Error', 'Failed to delete transaction.'));
   }, [user]);
-
-  const filteredTransactions = transactions.filter(t => {
-    const date = new Date(t.date);
-    return date.getMonth() === selectedMonth && date.getFullYear() === selectedYear;
-  });
 
   const toggleTheme = () => {
     setThemeMode(prev => (prev === 'light' ? 'dark' : 'light'));
@@ -208,10 +210,10 @@ function App(): React.JSX.Element {
           style={[styles.container, { backgroundColor: theme.bg }]}
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}>
-          <Balance transactions={filteredTransactions} theme={theme} />
+          <Balance transactions={transactions} theme={theme} />
           <TransactionForm onAddTransaction={addTransaction} theme={theme} />
           <TransactionList
-            transactions={filteredTransactions}
+            transactions={transactions}
             onDeleteTransaction={deleteTransaction}
             theme={theme}
           />

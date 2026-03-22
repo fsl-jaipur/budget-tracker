@@ -29,9 +29,27 @@ export const loginUser = async (name: string, phoneNumber: string, deviceType?: 
   }
 };
 
-export const fetchTransactions = async (userId: string): Promise<Transaction[]> => {
+export interface PaginatedTransactions {
+  transactions: Transaction[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
+export const fetchTransactions = async (
+  userId: string,
+  startDate?: string,
+  endDate?: string,
+  page: number = 1,
+  limit: number = 100 // Default to a larger limit for the main view for now
+): Promise<PaginatedTransactions> => {
   try {
-    const response = await fetch(`${BASE_URL}/transactions?userId=${userId}`);
+    let url = `${BASE_URL}/transactions?userId=${userId}&page=${page}&limit=${limit}`;
+    if (startDate) url += `&startDate=${startDate}`;
+    if (endDate) url += `&endDate=${endDate}`;
+    
+    const response = await fetch(url);
     if (!response.ok) throw new Error('Failed to fetch from backend');
     return await response.json();
   } catch (err) {

@@ -1,15 +1,35 @@
 import Transaction from '../models/Transaction.js';
 
 export const getTransactions = async (req, res) => {
-  const { userId } = req.query;
+  const { userId, startDate, endDate, page = 1, limit = 10 } = req.query;
 
   if (!userId) {
     return res.status(400).json({ message: 'UserId is required' });
   }
 
+  const query = { userId };
+  if (startDate || endDate) {
+    query.date = {};
+    if (startDate) query.date.$gte = new Date(startDate);
+    if (endDate) query.date.$lte = new Date(endDate);
+  }
+
   try {
-    const transactions = await Transaction.find({ userId }).sort({ date: -1 });
-    res.json(transactions);
+    const skip = (parseInt(page) - 1) * parseInt(limit);
+    const transactions = await Transaction.find(query)
+      .sort({ date: -1 })
+      .skip(skip)
+      .limit(parseInt(limit));
+
+    const total = await Transaction.countDocuments(query);
+
+    res.json({
+      transactions,
+      total,
+      page: parseInt(page),
+      limit: parseInt(limit),
+      totalPages: Math.ceil(total / limit)
+    });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
